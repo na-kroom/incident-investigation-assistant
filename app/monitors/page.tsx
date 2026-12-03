@@ -68,7 +68,15 @@ export default async function MonitorsPage() {
                 状態：
                 {monitor.is_active ? '有効' : '無効'}
               </p>
-
+                    <Link
+                    href={`/monitors/${monitor.id}/edit`}
+                    style={{
+                        display: 'inline-block',
+                        marginRight: '12px',
+                    }}
+                    >
+                    編集
+                    </Link>
               <DeleteMonitorButton monitorId={monitor.id} />
             </div>
           ))}
