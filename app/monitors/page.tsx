@@ -2,6 +2,8 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { connection } from 'next/server'
+import DeleteMonitorButton from './DeleteMonitorButton'
+
 export const instant = false
 export default async function MonitorsPage() {
   await connection()
@@ -66,6 +68,8 @@ export default async function MonitorsPage() {
                 状態：
                 {monitor.is_active ? '有効' : '無効'}
               </p>
+
+              <DeleteMonitorButton monitorId={monitor.id} />
             </div>
           ))}
         </div>
