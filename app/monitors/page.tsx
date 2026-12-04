@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { connection } from 'next/server'
 import DeleteMonitorButton from './DeleteMonitorButton'
+import ToggleMonitorButton from './ToggleMonitorButton'
 
 export const instant = false
 export default async function MonitorsPage() {
@@ -77,6 +78,10 @@ export default async function MonitorsPage() {
                     >
                     編集
                     </Link>
+              <ToggleMonitorButton
+                monitorId={monitor.id}
+                isActive={monitor.is_active}
+              />
               <DeleteMonitorButton monitorId={monitor.id} />
             </div>
           ))}
